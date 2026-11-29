@@ -2,11 +2,9 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Sparkles, ArrowRight, Sun, Moon, Phone } from "lucide-react";
+import { Menu, X, ArrowRight, Sun, Moon, Phone } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 import { getWhatsAppBookingUrl, getCallUrl } from "@/lib/contact";
-const spaceGrotesk = { className: "font-heading" };
 const inter = { className: "font-body" };
 
 interface NavItem {
@@ -33,6 +31,7 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
   }, []);
 
@@ -91,6 +90,7 @@ export default function Navbar() {
 
     // If currently on a subpage like /influencers or /book, redirect to home with hash
     if (typeof window !== "undefined" && window.location.pathname !== "/") {
+      // eslint-disable-next-line react-hooks/immutability, @next/next/no-location-assign-relative-destination
       window.location.href = "/" + href;
       return;
     }
@@ -132,13 +132,14 @@ export default function Navbar() {
         window.history.pushState(null, "", href);
       }
     } else {
+      // eslint-disable-next-line react-hooks/immutability
       window.location.hash = href;
     }
   };
 
   return (
     <header
-      className={`${inter.className} fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+      className={`${inter.className} fixed top-0 left-0 flex max-h-[100dvh] w-full flex-col transition-all duration-300 ${mobileMenuOpen ? "z-[60]" : "z-50"} ${
         isLight
           ? isScrolled
             ? "bg-white/95 backdrop-blur-xl border-b border-slate-200/90 shadow-md shadow-slate-200/40 py-2.5 sm:py-3 text-slate-900"
@@ -148,7 +149,7 @@ export default function Navbar() {
           : "bg-[#0A0A0A]/70 backdrop-blur-md border-b border-white/5 py-3.5 sm:py-5 text-white"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl w-full shrink-0 mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link
@@ -184,7 +185,7 @@ export default function Navbar() {
             aria-label="Main Navigation"
           >
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
@@ -196,7 +197,7 @@ export default function Navbar() {
               >
                 <span>{link.name}</span>
                 <span className="absolute bottom-1 left-3 right-3 lg:left-3.5 lg:right-3.5 h-[2px] bg-gradient-to-r from-[#FF7A00] to-[#FFA726] scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left rounded-full shadow-[0_0_8px_rgba(255,122,0,0.6)]" />
-              </a>
+              </Link>
             ))}
           </nav>
 
@@ -297,15 +298,11 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Animated Dropdown Menu */}
-      <AnimatePresence>
+      {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.28, ease: "easeInOut" }}
-            className={`md:hidden overflow-hidden backdrop-blur-2xl border-b shadow-2xl transition-colors duration-300 ${
+          <nav
+            aria-label="Mobile Navigation"
+            className={`md:hidden min-h-0 overflow-y-auto overscroll-contain border-b shadow-2xl ${
               isLight
                 ? "bg-white/98 border-slate-200 text-slate-900"
                 : "bg-[#0A0A0A]/98 border-[#FF7A00]/25 text-white"
@@ -315,8 +312,8 @@ export default function Navbar() {
               {navLinks.map((link) => (
                 <a
                   key={link.name}
-                  href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
+                  href={link.href.startsWith("#") ? `/${link.href}` : link.href}
+                  onClick={() => setMobileMenuOpen(false)}
                   className={`flex items-center justify-between px-3.5 py-3 rounded-xl text-base font-medium transition-all border border-transparent ${
                     isLight
                       ? "text-slate-700 hover:text-black hover:bg-slate-100 hover:border-slate-200"
@@ -390,9 +387,8 @@ export default function Navbar() {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </nav>
         )}
-      </AnimatePresence>
     </header>
   );
 }

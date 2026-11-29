@@ -6,6 +6,7 @@ import Services from "@/components/Services";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import Packages from "@/components/Packages";
 import Process from "@/components/Process";
+import Portfolio from "@/components/Portfolio";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
@@ -21,6 +22,7 @@ export default function Home() {
       <WhyChooseUs />
       <Packages />
       <Process />
+      <Portfolio />
       <CTA />
       <Footer />
       <FloatingActions />
