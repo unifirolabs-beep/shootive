@@ -250,12 +250,12 @@ export default function Hero() {
 
   const isLight = mounted && theme === "light";
 
-  // Card spacing responsive update (Enhanced for larger PC/Laptop display)
+  // Card spacing responsive update (Enhanced for larger PC/Laptop display & larger mobile cards)
   useEffect(() => {
     const handleResize = () => {
       const w = window.innerWidth;
       if (w < 640) {
-        setCardSpacing(155);
+        setCardSpacing(220);
       } else if (w < 1024) {
         setCardSpacing(215);
       } else if (w < 1440) {
@@ -426,55 +426,6 @@ export default function Hero() {
           </span>
         </h1>
 
-        {/* Body Text (Manrope Regular 400) */}
-        <p
-          className={`font-body-text text-sm sm:text-base md:text-lg max-w-2xl mx-auto mt-4 sm:mt-5 leading-relaxed font-normal ${
-            isLight ? "text-slate-600" : "text-neutral-300"
-          }`}
-        >
-          We capture raw emotions and engineer unforgettable cinematic experiences. From high-impact brand campaigns and viral vertical reels to milestone celebrations, our award-level videography and creative storytelling turn fleeting moments into timeless visual masterpieces.
-        </p>
-
-        {/* Feature Highlights Pills Row */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3.5 mt-5 sm:mt-6">
-          <div
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full border backdrop-blur-md ${
-              isLight
-                ? "bg-slate-100/90 border-slate-200 text-slate-700"
-                : "bg-white/[0.04] border-white/[0.08] text-neutral-300"
-            }`}
-          >
-            <GeminiStar className="w-3 h-3 text-[#FF7A00]" />
-            <span className="font-small-label text-[10px] sm:text-[11px] font-bold tracking-[2px] uppercase">
-              Cinematic 4K Storytelling
-            </span>
-          </div>
-          <div
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full border backdrop-blur-md ${
-              isLight
-                ? "bg-slate-100/90 border-slate-200 text-slate-700"
-                : "bg-white/[0.04] border-white/[0.08] text-neutral-300"
-            }`}
-          >
-            <GeminiStar className="w-3 h-3 text-[#FF7A00]" />
-            <span className="font-small-label text-[10px] sm:text-[11px] font-bold tracking-[2px] uppercase">
-              Viral Social-First Formats
-            </span>
-          </div>
-          <div
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-full border backdrop-blur-md ${
-              isLight
-                ? "bg-slate-100/90 border-slate-200 text-slate-700"
-                : "bg-white/[0.04] border-white/[0.08] text-neutral-300"
-            }`}
-          >
-            <GeminiStar className="w-3 h-3 text-[#FF7A00]" />
-            <span className="font-small-label text-[10px] sm:text-[11px] font-bold tracking-[2px] uppercase">
-              Full-Cycle Production
-            </span>
-          </div>
-        </div>
-
         {/* CTA Buttons Row */}
         <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-6 sm:mt-8">
           <a
@@ -506,7 +457,7 @@ export default function Hero() {
           ========================================================================= */}
       <div className="relative w-full mt-6 sm:mt-8">
         {/* Floating Prev / Next Navigation Controls */}
-        <div className="absolute inset-y-0 left-4 sm:left-8 z-30 flex items-center pointer-events-none">
+        <div className="absolute inset-y-0 left-2 sm:left-8 z-30 flex items-center pointer-events-none">
           <button
             type="button"
             onClick={() => stepSlide(-1)}
@@ -517,7 +468,7 @@ export default function Hero() {
           </button>
         </div>
 
-        <div className="absolute inset-y-0 right-4 sm:right-8 z-30 flex items-center pointer-events-none">
+        <div className="absolute inset-y-0 right-2 sm:right-8 z-30 flex items-center pointer-events-none">
           <button
             type="button"
             onClick={() => stepSlide(1)}
@@ -529,6 +480,25 @@ export default function Hero() {
         </div>
 
         {/* Continuous Curved Stage (Parabolic Horizon Arc) */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "ItemList",
+              name: "Shootive Featured Video Reels",
+              itemListElement: REELS.slice(0, 8).map((reel, idx) => ({
+                "@type": "VideoObject",
+                position: idx + 1,
+                name: reel.title,
+                description: `${reel.title} - ${reel.category} cinematic video production by Shootive Sindhanur.`,
+                thumbnailUrl: `https://shootive.in${reel.image}`,
+                contentUrl: `https://shootive.in${reel.videoSrc}`,
+                uploadDate: "2026-11-01T00:00:00Z",
+              })),
+            }),
+          }}
+        />
         <div
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => {
@@ -541,7 +511,7 @@ export default function Hero() {
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
-          className={`relative w-full h-[400px] sm:h-[480px] md:h-[560px] lg:h-[630px] xl:h-[660px] flex items-end justify-center overflow-hidden py-4 ${
+          className={`relative w-full h-[450px] sm:h-[480px] md:h-[560px] lg:h-[630px] xl:h-[660px] flex items-end justify-center overflow-hidden py-4 ${
             isDragging ? "cursor-grabbing" : "cursor-grab"
           }`}
         >
@@ -570,14 +540,13 @@ export default function Hero() {
                 style={{
                   position: "absolute",
                   left: "50%",
-                  bottom: "35px",
                   transform: `translate(-50%, 0) translateX(${translateX}px) translateY(${translateY}px) rotate(${rotate}deg) scale(${scale})`,
                   opacity,
                   zIndex,
                   willChange: "transform, opacity",
                   transition: isDragging ? "none" : "box-shadow 0.3s ease, border-color 0.3s ease, transform 0.2s ease",
                 }}
-                className={`w-[140px] sm:w-[190px] md:w-[245px] lg:w-[280px] xl:w-[300px] aspect-[9/16] rounded-2xl sm:rounded-[26px] md:rounded-[28px] overflow-hidden group transition-all duration-300 cursor-pointer bg-black ${
+                className={`w-[205px] sm:w-[190px] md:w-[245px] lg:w-[280px] xl:w-[300px] aspect-[9/16] bottom-[25px] sm:bottom-[35px] rounded-2xl sm:rounded-[26px] md:rounded-[28px] overflow-hidden group transition-all duration-300 cursor-pointer bg-black ${
                   isCenter
                     ? "ring-2 ring-white/40 shadow-[0_25px_60px_rgba(0,0,0,0.9)] scale-[1.03]"
                     : "border border-white/10 shadow-[0_15px_35px_rgba(0,0,0,0.65)] hover:border-white/35"
@@ -587,6 +556,8 @@ export default function Hero() {
                 <video
                   src={encodeURI(reel.videoSrc)}
                   poster={reel.image}
+                  title={`Shootive Video: ${reel.title}`}
+                  aria-label={`Shootive Video Reel - ${reel.title}`}
                   autoPlay
                   muted
                   playsInline

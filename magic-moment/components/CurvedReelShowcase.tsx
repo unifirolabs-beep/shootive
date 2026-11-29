@@ -243,7 +243,7 @@ export default function CurvedReelShowcase() {
     const handleResize = () => {
       const w = window.innerWidth;
       if (w < 640) {
-        setCardSpacing(140);
+        setCardSpacing(220);
       } else if (w < 1024) {
         setCardSpacing(175);
       } else {
@@ -421,7 +421,7 @@ export default function CurvedReelShowcase() {
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
-        className={`relative w-full h-[360px] sm:h-[420px] md:h-[470px] flex items-end justify-center overflow-hidden py-4 ${
+        className={`relative w-full h-[450px] sm:h-[420px] md:h-[470px] flex items-end justify-center overflow-hidden py-4 ${
           isDragging ? "cursor-grabbing" : "cursor-grab"
         }`}
       >
@@ -450,14 +450,13 @@ export default function CurvedReelShowcase() {
               style={{
                 position: "absolute",
                 left: "50%",
-                bottom: "40px",
                 transform: `translate(-50%, 0) translateX(${translateX}px) translateY(${translateY}px) rotate(${rotate}deg) scale(${scale})`,
                 opacity,
                 zIndex,
                 willChange: "transform, opacity",
                 transition: isDragging ? "none" : "box-shadow 0.3s ease, border-color 0.3s ease, transform 0.2s ease",
               }}
-              className={`w-[130px] sm:w-[170px] md:w-[210px] aspect-[9/16] rounded-2xl sm:rounded-[22px] overflow-hidden group transition-all duration-300 cursor-pointer bg-black ${
+              className={`w-[205px] sm:w-[170px] md:w-[210px] aspect-[9/16] bottom-[25px] sm:bottom-[40px] rounded-2xl sm:rounded-[22px] overflow-hidden group transition-all duration-300 cursor-pointer bg-black ${
                 isCenter
                   ? "ring-1 sm:ring-2 ring-white/30 shadow-[0_20px_50px_rgba(0,0,0,0.85)] scale-[1.02]"
                   : "border border-white/10 shadow-[0_12px_30px_rgba(0,0,0,0.6)] hover:border-white/30"

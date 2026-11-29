@@ -196,7 +196,7 @@ export default function CTA() {
               <ArrowRight className="w-4 h-4 text-black transition-transform duration-300 group-hover:translate-x-1" />
             </motion.a>
 
-            {/* Outlined Orange Border Button: CALL US: 9353857575 */}
+            {/* Outlined Orange Border Button: CALL US: 94813 44063 */}
             <motion.a
               href={getCallUrl()}
               whileHover={{ scale: 1.03 }}
@@ -204,7 +204,7 @@ export default function CTA() {
               className="group w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 sm:px-10 sm:py-4.5 rounded-full border border-[#FF7A00] hover:border-[#FFA033] bg-[#161616]/70 hover:bg-[#FF7A00]/10 text-white hover:text-[#FFA033] font-bold text-xs sm:text-sm tracking-wider uppercase backdrop-blur-md shadow-lg transition-all duration-300 cursor-pointer"
             >
               <Phone className="w-4 h-4 text-[#FF7A00] transition-transform duration-300 group-hover:scale-110" />
-              <span>CALL: 9353857575</span>
+              <span>CALL: 94813 44063</span>
             </motion.a>
           </motion.div>
 

@@ -14,10 +14,12 @@ import {
   TrendingUp,
   MessageCircle,
   Share2,
+  Phone,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useTheme } from "@/components/ThemeProvider";
+import { getCallUrl } from "@/lib/contact";
 
 function InstagramIcon({ className = "w-4 h-4", ...props }: React.SVGProps<SVGSVGElement>) {
   return (
@@ -474,16 +476,21 @@ export default function InfluencersPage() {
                           </button>
                         </div>
 
-                        {/* Book Collaboration with this Creator */}
-                        <Link
-                          href={`/book?creator=${encodeURIComponent(influencer.name)}`}
-                          className={`text-xs font-bold inline-flex items-center gap-1 hover:text-[#F36B21] transition-colors ${
-                            isLight ? "text-[#202124]" : "text-white"
+                        {/* Direct Call to Book Creator Shoot: 94813 44063 */}
+                        <a
+                          href={getCallUrl()}
+                          className={`py-2 px-3.5 sm:px-4 rounded-xl font-bold text-xs sm:text-sm inline-flex items-center gap-2 border transition-all duration-200 cursor-pointer shadow-sm hover:scale-[1.02] active:scale-[0.98] ${
+                            isLight
+                              ? "bg-slate-50 hover:bg-orange-50 border-slate-200 hover:border-[#F36B21] text-[#202124] hover:text-[#F36B21]"
+                              : "bg-[#181818] hover:bg-[#222] border-[#2A2A2A] hover:border-[#F36B21] text-white hover:text-[#F36B21]"
                           }`}
+                          title={`Call 94813 44063 to book brand shoot with ${influencer.name.split(" ")[0]}`}
+                          aria-label={`Call 94813 44063 to book brand shoot with ${influencer.name.split(" ")[0]}`}
                         >
-                          <span>Book Brand Shoot with {influencer.name.split(" ")[0]}</span>
-                          <ArrowRight className="w-3.5 h-3.5 text-[#F36B21]" />
-                        </Link>
+                          <Phone className="w-3.5 h-3.5 text-[#F36B21] fill-current" />
+                          <span className="hidden sm:inline">Call to Book with {influencer.name.split(" ")[0]}: 94813 44063</span>
+                          <span className="sm:hidden">Call: 94813 44063</span>
+                        </a>
                       </div>
                     </div>
                   </div>
@@ -527,20 +534,20 @@ export default function InfluencersPage() {
 
               <div className="pt-4 flex flex-wrap items-center justify-center gap-3">
                 <a
-                  href="https://wa.me/919353722645?text=Hi%20Shootive%20Team!%20%F0%9F%8E%AC%0A%0AI%20would%20like%20to%20book%20a%20shoot%20with%20your%20influencer%20network."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="py-3 px-6 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider bg-[#F36B21] hover:bg-[#E05B11] text-white shadow-sm transition-all duration-200 inline-flex items-center gap-2"
+                  href={getCallUrl()}
+                  className="py-3 px-6 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider bg-[#F36B21] hover:bg-[#E05B11] text-white shadow-sm transition-all duration-200 inline-flex items-center gap-2 cursor-pointer"
+                  title="Call Shootive: 94813 44063"
+                  aria-label="Call Shootive at 94813 44063"
                 >
-                  <span>Book a Shoot Now</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <Phone className="w-4 h-4 fill-current" />
+                  <span>Call Now: 94813 44063</span>
                 </a>
 
                 <a
                   href="https://wa.me/919353722645?text=Hi%20Shootive,%20I'd%20like%20to%20collaborate%20with%20your%20influencer%20network."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`py-3 px-6 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider border transition-colors inline-flex items-center gap-2 ${
+                  className={`py-3 px-6 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider border transition-colors inline-flex items-center gap-2 cursor-pointer ${
                     isLight
                       ? "bg-[#F8F9FB] border-[#E8E8E8] text-[#202124] hover:bg-slate-100"
                       : "bg-[#141414] border-[#2A2A2A] text-white hover:bg-[#202020]"

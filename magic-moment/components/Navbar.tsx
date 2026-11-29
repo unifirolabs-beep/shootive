@@ -160,7 +160,7 @@ export default function Navbar() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo-light.png"
-              alt="Shootive Logo"
+              alt="Shootive - Premium Video Production and Cinematic Creative Agency"
               style={{ height: "40px", maxHeight: "40px", width: "auto" }}
               className={`h-8 sm:h-10 w-auto object-contain shrink-0 ${
                 isLight ? "block" : "hidden"
@@ -170,7 +170,7 @@ export default function Navbar() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo-dark.png"
-              alt="Shootive Logo"
+              alt="Shootive - Premium Video Production and Cinematic Creative Agency"
               style={{ height: "40px", maxHeight: "40px", width: "auto" }}
               className={`h-8 sm:h-10 w-auto object-contain shrink-0 ${
                 isLight ? "hidden" : "block"
@@ -244,7 +244,7 @@ export default function Navbar() {
                   ? "bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300"
                   : "bg-white/[0.06] hover:bg-white/[0.12] text-white border-white/10"
               }`}
-              title="Call Shootive: 9353857575"
+              title="Call Shootive: 94813 44063"
               aria-label="Call Shootive"
             >
               <Phone className="w-3.5 h-3.5 text-[#FF7A00]" />
@@ -386,7 +386,7 @@ export default function Navbar() {
                   }`}
                 >
                   <Phone className="w-3.5 h-3.5 text-[#FF7A00]" />
-                  <span>Call Us: +91 9353857575</span>
+                  <span>Call Us: +91 94813 44063</span>
                 </a>
               </div>
             </div>

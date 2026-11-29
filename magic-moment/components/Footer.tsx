@@ -134,7 +134,7 @@ export default function Footer() {
               {/* White Theme: logo-light.png */}
               <img
                 src="/logo-light.png"
-                alt="Shootive Logo"
+                alt="Shootive - Cinematic Video Production Agency Sindhanur Logo"
                 style={{ height: "44px", maxHeight: "44px", width: "auto" }}
                 className={`logo-light-img h-10 sm:h-11 w-auto object-contain shrink-0 ${
                   isLight ? "block" : "hidden"
@@ -143,7 +143,7 @@ export default function Footer() {
               {/* Dark Theme: logo-dark.png */}
               <img
                 src="/logo-dark.png"
-                alt="Shootive Logo"
+                alt="Shootive - Cinematic Video Production Agency Sindhanur Logo"
                 style={{ height: "44px", maxHeight: "44px", width: "auto" }}
                 className={`logo-dark-img h-10 sm:h-11 w-auto object-contain shrink-0 ${
                   isLight ? "hidden" : "block"

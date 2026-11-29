@@ -4,7 +4,7 @@ const path = require('path');
 
 const projectDir = __dirname;
 const outDir = path.join(projectDir, 'out');
-const domain = 'shootive.surge.sh';
+const domain = process.env.DOMAIN || 'shootive.in';
 
 console.log('=== Step 1: Building Next.js Static Export ===');
 execSync('npx next build --webpack', { cwd: projectDir, stdio: 'inherit' });

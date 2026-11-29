@@ -1,6 +1,6 @@
 export const WHATSAPP_NUMBER = "919353722645";
-export const CALL_NUMBER = "+919353857575";
-export const CALL_DISPLAY = "+91 9353857575";
+export const CALL_NUMBER = "+919481344063";
+export const CALL_DISPLAY = "+91 94813 44063";
 
 /**
  * Professional pre-filled template for WhatsApp booking and inquiries
